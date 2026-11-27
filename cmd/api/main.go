@@ -25,13 +25,15 @@ func main() {
 		return
 	}
 
+	appLogger.Printf("\nFROM: %s\nЛоггер настроен, продолжается настройка сервера...", op)
+
 	// I guess здесь оборачиваем mux в logging middleware
 	loggingMux := middleware.LoggingMiddleware(mux, appLogger)
 	appServer.Handler = loggingMux
 
 	// Создаём и регистрируем обработчики
-	healthHandler 	:= handlers.NewHealthHandler()
-	authHandler 	:= handlers.NewAuthHandler()
+	healthHandler := handlers.NewHealthHandler()
+	authHandler := handlers.NewAuthHandler()
 
 	mux.Handle("/health", healthHandler)
 	mux.Handle("/auth", authHandler)
